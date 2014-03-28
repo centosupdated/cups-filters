@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.0.35
-Release: 11%{?dist}
+Release: 15%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -30,6 +30,7 @@ Patch5:  cups-filters-urftopdf.patch
 Patch6:  cups-filters-format-mismatch.patch
 Patch7:  cups-filters-pdf-landscape.patch
 Patch8:  cups-filters-pdftoopvp.patch
+Patch9:  cups-filters-CVE-2013-6475.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -68,6 +69,10 @@ BuildRequires: libtool
 
 Requires: cups-filesystem
 Requires: poppler-utils
+
+# texttopdf
+Requires: liberation-mono-fonts
+
 # pstopdf
 Requires: bc grep sed
 
@@ -124,6 +129,10 @@ This is the development package for OpenPrinting CUPS filters and backends.
 
 # Don't ship pdftoopvp for now (bug #1027557).
 %patch8 -p1 -b .pdftoopvp
+
+# Apply CVE-2013-6475 to pdftoopvp even though we don't ship it
+# (bug #1052741).
+%patch9 -p1 -b .CVE-2013-6475
 
 %build
 # work-around Rpath
@@ -231,6 +240,20 @@ fi
 %{_libdir}/libfontembed.so
 
 %changelog
+* Fri Mar 28 2014 Tim Waugh <twaugh@redhat.com> - 1.0.35-15
+- The texttopdf filter requires a TrueType monospaced font
+  (bug #1070729).
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.0.35-14
+- Mass rebuild 2014-01-24
+
+* Mon Jan 20 2014 Tim Waugh <twaugh@redhat.com> - 1.0.35-13
+- Apply CVE-2013-6475 to pdftoopvp even though we don't ship it
+  (bug #1052741).
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.35-12
+- Mass rebuild 2013-12-27
+
 * Fri Nov  8 2013 Tim Waugh <twaugh@redhat.com> - 1.0.35-11
 - Don't ship pdftoopvp for now (bug #1027557).
 
