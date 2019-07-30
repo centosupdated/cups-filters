@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 14%{?dist}
+Release: 14%{?dist}.1
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -31,6 +31,7 @@ Patch04: cups-filters-cleareof.patch
 # instead of 'cups-browsed' as Ubuntu does. I can repack the project later,
 # so cups-browsed would have separate sub package, so the link would be correct
 Patch05: cups-browsed.8.patch
+Patch06: 0001-foomatic-rip-Changed-Ghostscript-call-to-count-pages.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -142,6 +143,8 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch04 -p1 -b .cleareof
 # 1609264 - man pages: wrong links in man cups-browsed
 %patch05 -p1 -b .manpage
+# 1713461 - Removed option from Ghostscript causes breakage of printing by foomatic-rip filter
+%patch06 -p1 -b .foomatic-rip-crash
 
 %build
 # work-around Rpath
@@ -314,6 +317,9 @@ fi
 %{_libdir}/libfontembed.so
 
 %changelog
+* Mon May 27 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-14.1
+- 1713461 - Removed option from Ghostscript causes breakage of printing by foomatic-rip filter
+
 * Mon Nov 12 2018 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-14
 - 1609264 - man pages: wrong links in man cups-browsed
 
