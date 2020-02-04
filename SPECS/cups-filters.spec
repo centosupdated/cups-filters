@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.0.35
-Release: 26%{?dist}
+Release: 26%{?dist}.1
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -44,6 +44,8 @@ Patch10: 0001-Fixing-covscan-issues.patch
 Patch11: 0001-cups-browsed-Fixed-freeing-of-literal-string-caused-.patch
 # bad paths in manpages (bug #1508018)
 Patch12: cups-filters-manpages.patch
+# 1776400 - Updated cups-browsed in RHEL 7.7 leaks sockets
+Patch13: cups-browsed-socket-leak.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -174,6 +176,9 @@ cp %{SOURCE5} .
 # 1508018 - man pages: wrong links in man cups-browsed
 %patch12 -p1 -b .manpages
 
+# 1776400 - Updated cups-browsed in RHEL 7.7 leaks sockets
+%patch13 -p1 -b .cups-browsed-socket-leak
+
 %build
 # work-around Rpath
 ./autogen.sh
@@ -281,6 +286,9 @@ fi
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue Nov 26 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-26.1
+- 1776400 - Updated cups-browsed in RHEL 7.7 leaks sockets
+
 * Tue May 21 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-26
 - 1508018 - man pages: wrong links in man cups-browsed
 
