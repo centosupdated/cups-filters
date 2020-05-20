@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.0.35
-Release: 26%{?dist}
+Release: 28%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -44,6 +44,14 @@ Patch10: 0001-Fixing-covscan-issues.patch
 Patch11: 0001-cups-browsed-Fixed-freeing-of-literal-string-caused-.patch
 # bad paths in manpages (bug #1508018)
 Patch12: cups-filters-manpages.patch
+# 1775776 - Updated cups-browsed in RHEL 7.7 leaks sockets
+Patch13: cups-browsed-socket-leak.patch
+# 1816109 - Queues are not cleaned up after stopping cups-browsed
+Patch14: 0001-cups-browsed-Removing-CUPS-array-element-from-within.patch
+# 1811190 - cups-browsed leaks memory
+Patch15: cups-browsed-memory-leaks.patch
+# 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
+Patch16: cups-filters-deleted-master.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -174,6 +182,18 @@ cp %{SOURCE5} .
 # 1508018 - man pages: wrong links in man cups-browsed
 %patch12 -p1 -b .manpages
 
+# 1775776 - Updated cups-browsed in RHEL 7.7 leaks sockets
+%patch13 -p1 -b .cups-browsed-socket-leak
+
+# 1816109 - Queues are not cleaned up after stopping cups-browsed
+%patch14 -p1 -b .clean-up-queues
+
+# 1811190 - cups-browsed leaks memory
+%patch15 -p1 -b .memory-leaks
+
+# 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
+%patch16 -p1 -b .deleted-master
+
 %build
 # work-around Rpath
 ./autogen.sh
@@ -281,6 +301,16 @@ fi
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue Mar 24 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-28
+- 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
+
+* Mon Mar 23 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-28
+- 1816109 - Queues are not cleaned up after stopping cups-browsed
+- 1811190 - cups-browsed leaks memory
+
+* Mon Nov 25 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-27
+- 1775776 - Updated cups-browsed in RHEL 7.7 leaks sockets
+
 * Tue May 21 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-26
 - 1508018 - man pages: wrong links in man cups-browsed
 
