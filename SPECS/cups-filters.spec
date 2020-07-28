@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 19%{?dist}
+Release: 20%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -39,6 +39,10 @@ Patch06: 0001-foomatic-rip-Changed-Ghostscript-call-to-count-pages.patch
 Patch07: pdftopdf-nocrypt.patch
 # 1776270 - cups-browsed leaks sockets
 Patch08: cups-browsed-socket-leak.patch
+# 1677731 - error messages when using cups-browsed
+Patch09: cups-browsed-error-messages.patch
+# 1813229 - cups-browsed leaks memory
+Patch10: cups-browsed-memory-leaks.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -108,6 +112,11 @@ Requires(post): systemd
 Requires(preun): systemd
 Requires(postun): systemd
 
+# recommends avahi and cups-ipptool - it is needed for driverless support,
+# but it is useless for older devices and cups servers
+Recommends: avahi
+Recommends: cups-ipptool
+
 # older installations can still have ghostscript-cups and foomatic-filters
 # installed, but they are replaced by cups-filters now. We need to obsolete
 # them to have them uninstalled (#1632268)
@@ -156,6 +165,10 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch07 -p1 -b .pdftopdf-nocrypt
 # 1776270 - cups-browsed leaks sockets
 %patch08 -p1 -b .cups-browsed-socket-leak
+# 1677731 - error messages when using cups-browsed
+%patch09 -p1 -b .cups-browsed-error-messages
+# 1813229 - cups-browsed leaks memory
+%patch10 -p1 -b .cups-browsed-memory-leak
 
 %build
 # work-around Rpath
@@ -302,6 +315,13 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Wed Apr 08 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-20
+- 1813229 - cups-browsed leaks memory
+
+* Mon Apr 06 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-20
+- 1677731 - error messages when using cups-browsed
+- 1776230 - missing dependency for ippfind
+
 * Mon Nov 25 2019 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-19
 - 1776270 - cups-browsed leaks sockets
 
