@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 20%{?dist}
+Release: 21%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -43,6 +43,8 @@ Patch08: cups-browsed-socket-leak.patch
 Patch09: cups-browsed-error-messages.patch
 # 1813229 - cups-browsed leaks memory
 Patch10: cups-browsed-memory-leaks.patch
+# 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
+Patch11: foomatic-remove-tmpfile.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -169,6 +171,8 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch09 -p1 -b .cups-browsed-error-messages
 # 1813229 - cups-browsed leaks memory
 %patch10 -p1 -b .cups-browsed-memory-leak
+# 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
+%patch11 -p1 -b .remove-tmpfile
 
 %build
 # work-around Rpath
@@ -315,6 +319,9 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue Oct 27 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-21
+- 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
+
 * Wed Apr 08 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-20
 - 1813229 - cups-browsed leaks memory
 
