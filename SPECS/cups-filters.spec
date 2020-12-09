@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 21%{?dist}
+Release: 22%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -45,6 +45,8 @@ Patch09: cups-browsed-error-messages.patch
 Patch10: cups-browsed-memory-leaks.patch
 # 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
 Patch11: foomatic-remove-tmpfile.patch
+# 1889798 - Rebuild cups-filters due to rebase of poppler
+Patch12: poppler-20.11.0.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -122,8 +124,11 @@ Recommends: cups-ipptool
 # older installations can still have ghostscript-cups and foomatic-filters
 # installed, but they are replaced by cups-filters now. We need to obsolete
 # them to have them uninstalled (#1632268)
-Obsoletes: ghostscript-cups
-Obsoletes: foomatic-filters
+# rpm complains about unversioned Obsoletes - use NVR bigger than is in RHEL7
+# to make the upgrade to RHEL8 work even if RHEL7 obsoleted packages
+# get an update
+Obsoletes: ghostscript-cups < 9.26-1
+Obsoletes: foomatic-filters < 4.0.10-1
 
 %package libs
 Summary: OpenPrinting CUPS filters and backends - cupsfilters and fontembed libraries
@@ -173,6 +178,8 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch10 -p1 -b .cups-browsed-memory-leak
 # 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
 %patch11 -p1 -b .remove-tmpfile
+# 1889798 - Rebuild cups-filters due to rebase of poppler
+%patch12 -p1 -b .poppler2011
 
 %build
 # work-around Rpath
@@ -319,6 +326,9 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Wed Nov 18 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-22
+- 1889798 - Rebuild cups-filters due to rebase of poppler
+
 * Tue Oct 27 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-21
 - 1891681 - [RHEL 8] foomatic-rip files up /var/spool/tmp with temporary files
 
