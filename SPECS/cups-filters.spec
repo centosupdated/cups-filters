@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 22%{?dist}
+Release: 23%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -47,6 +47,8 @@ Patch10: cups-browsed-memory-leaks.patch
 Patch11: foomatic-remove-tmpfile.patch
 # 1889798 - Rebuild cups-filters due to rebase of poppler
 Patch12: poppler-20.11.0.patch
+# 1894543 - Fix '.setfilladjust' usage after gs upgrade to 9.27
+Patch13: 0001-gstoraster-Use-.setfilladjust2-PostScript-command-fo.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -180,6 +182,8 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch11 -p1 -b .remove-tmpfile
 # 1889798 - Rebuild cups-filters due to rebase of poppler
 %patch12 -p1 -b .poppler2011
+# 1894543 - Fix '.setfilladjust' usage after gs upgrade to 9.27
+%patch13 -p1 -b .setfilladjust
 
 %build
 # work-around Rpath
@@ -326,6 +330,9 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue Dec 08 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-23
+- 1894543 - Fix '.setfilladjust' usage after gs upgrade to 9.27
+
 * Wed Nov 18 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-22
 - 1889798 - Rebuild cups-filters due to rebase of poppler
 
