@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 24%{?dist}
+Release: 25%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -49,6 +49,8 @@ Patch11: foomatic-remove-tmpfile.patch
 Patch12: poppler-20.11.0.patch
 # 1894543 - Fix '.setfilladjust' usage after gs upgrade to 9.27
 Patch13: 0001-gstoraster-Use-.setfilladjust2-PostScript-command-fo.patch
+# 1931603 - cups-browsed doesn't save "-default" options
+Patch14: 0001-cups-browsed-Always-save-.-default-option-entries-fr.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -187,6 +189,9 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch12 -p1 -b .poppler2011
 # 1894543 - Fix '.setfilladjust' usage after gs upgrade to 9.27
 %patch13 -p1 -b .setfilladjust
+# 1931603 - cups-browsed doesn't save "-default" options
+%patch14 -p1 -b .cups-browsed-save-default-options
+
 
 %build
 # work-around Rpath
@@ -333,6 +338,9 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Thu Jun 03 2021 Richard Lescak <zdohnal@redhat.com> - 1.20.0-25
+- 1931603 - cups-browsed doesn't save "*-default" options
+
 * Mon Dec 14 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-24
 - require the explicit gs version
 
