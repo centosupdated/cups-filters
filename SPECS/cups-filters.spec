@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 26%{?dist}
+Release: 27%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -53,6 +53,8 @@ Patch13: 0001-gstoraster-Use-.setfilladjust2-PostScript-command-fo.patch
 Patch14: 0001-cups-browsed-Always-save-.-default-option-entries-fr.patch
 # 1972981 - cups-browsed doesn't renew DBus subscription in time and all printing comes to a halt
 Patch15: cups-browsed-renew.patch
+# 1981612 - [RHEL 8] pdftopdf doesn't handle "page-range=10-2147483647" correctly
+Patch16: 0001-libcupsfilters-Fix-page-range-like-10-in-pdftopdf-fi.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -195,6 +197,8 @@ This is the development package for OpenPrinting CUPS filters and backends.
 %patch14 -p1 -b .cups-browsed-save-default-options
 # 1972981 - cups-browsed doesn't renew DBus subscription in time and all printing comes to a halt
 %patch15 -p1 -b .renew
+# 1981612 - [RHEL 8] pdftopdf doesn't handle "page-range=10-2147483647" correctly
+%patch16 -p1 -b .ranges
 
 
 %build
@@ -342,6 +346,9 @@ make check
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue Jul 13 2021 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-27
+- 1981612 - [RHEL 8] pdftopdf doesn't handle "page-range=10-2147483647" correctly
+
 * Mon Jun 21 2021 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-26
 - 1972981 - cups-browsed doesn't renew DBus subscription in time and all printing comes to a halt
 
