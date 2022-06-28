@@ -4,7 +4,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.0.35
-Release: 28%{?dist}
+Release: 29%{?dist}
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -52,6 +52,8 @@ Patch14: 0001-cups-browsed-Removing-CUPS-array-element-from-within.patch
 Patch15: cups-browsed-memory-leaks.patch
 # 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
 Patch16: cups-filters-deleted-master.patch
+# 1894301 - cups-browsed segfaults when accessing freed master queue in print queue cluster
+Patch17: cups-browsed-remove-entry.patch
 
 Requires: cups-filters-libs%{?_isa} = %{version}-%{release}
 
@@ -194,6 +196,9 @@ cp %{SOURCE5} .
 # 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
 %patch16 -p1 -b .deleted-master
 
+# 1894301 - cups-browsed segfaults when accessing freed master queue in print queue cluster
+%patch17 -p1 -b .remove-entry
+
 %build
 # work-around Rpath
 ./autogen.sh
@@ -301,6 +306,9 @@ fi
 %{_libdir}/libfontembed.so
 
 %changelog
+* Tue May 17 2022 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-29
+- 1894301 - cups-browsed segfaults when accessing freed master queue in print queue cluster
+
 * Tue Mar 24 2020 Zdenek Dohnal <zdohnal@redhat.com> - 1.0.35-28
 - 1812635 - RHEL 7.7. cups-browsed segfaults on shutdown
 
