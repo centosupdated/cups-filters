@@ -11,7 +11,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.28.7
-Release: 11%{?dist}
+Release: 11%{?dist}.1
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -36,6 +36,8 @@ Patch01: 0001-cups-browsed-Always-save-.-default-option-entries-fr.patch
 Patch02: 0001-cups-browsed.c-Make-NotifLeaseDuration-configurable-.patch
 # 1982118 - [RHEL 9] pdftopdf doesn't handle "page-range=10-2147483647" correctly
 Patch03: 0001-libcupsfilters-Fix-page-range-like-10-in-pdftopdf-fi.patch
+# CVE-2023-24805 cups-filters: remote code execution in cups-filters, beh CUPS backend
+Patch04: beh-cve2023.patch
 
 
 # autogen.sh
@@ -398,6 +400,9 @@ done
 %endif
 
 %changelog
+* Mon May 15 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1.28.7-11.1
+- CVE-2023-24805 cups-filters: remote code execution in cups-filters, beh CUPS backend
+
 * Thu Sep 22 2022 Zdenek Dohnal <zdohnal@redhat.com> - 1.28.7-11
 - 2129054 - build braille subpackage only on Fedora and CentOS Stream > 9
 
