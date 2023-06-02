@@ -11,7 +11,7 @@
 Summary: OpenPrinting CUPS filters and backends
 Name:    cups-filters
 Version: 1.20.0
-Release: 29%{?dist}
+Release: 29%{?dist}.2
 
 # For a breakdown of the licensing, see COPYING file
 # GPLv2:   filters: commandto*, imagetoraster, pdftops, rasterto*,
@@ -63,6 +63,10 @@ Patch14: 0001-cups-browsed-Always-save-.-default-option-entries-fr.patch
 Patch15: cups-browsed-renew.patch
 # 1981612 - [RHEL 8] pdftopdf doesn't handle "page-range=10-2147483647" correctly
 Patch16: 0001-libcupsfilters-Fix-page-range-like-10-in-pdftopdf-fi.patch
+# 2193390 - Edges cropped when printing PostScript document
+Patch17: gstoraster-margins.patch
+# CVE-2023-24805 cups-filters: remote code execution in cups-filters, beh CUPS backend
+Patch18: beh-cve2023.patch
 
 %if %{with braille}
 Recommends: %{name}-braille%{?_isa} = %{version}-%{release}
@@ -233,6 +237,10 @@ The package provides filters and cups-brf backend needed for braille printing.
 %patch15 -p1 -b .renew
 # 1981612 - [RHEL 8] pdftopdf doesn't handle "page-range=10-2147483647" correctly
 %patch16 -p1 -b .ranges
+# 2193390 - Edges cropped when printing PostScript document
+%patch17 -p1 -b .margins
+# CVE-2023-24805 cups-filters: remote code execution in cups-filters, beh CUPS backend
+%patch18 -p1 -b .cve2023
 
 
 %build
@@ -435,6 +443,12 @@ make check
 %endif
 
 %changelog
+* Mon May 15 2023 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-29.2
+- CVE-2023-24805 cups-filters: remote code execution in cups-filters, beh CUPS backend
+
+* Fri May 05 2023 Tomas Korbar <tkorbar@redhat.com> - 1.20.0-29.1
+- 2193390 - Edges cropped when printing PostScript document
+
 * Thu Sep 22 2022 Zdenek Dohnal <zdohnal@redhat.com> - 1.20.0-29
 - 2128539 - build braille subpackage only on Fedora and CentOS Stream > 9
 
